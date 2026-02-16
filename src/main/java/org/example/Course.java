@@ -3,10 +3,10 @@ package org.example;
 import java.util.ArrayList;
 
 public class Course {
-    int id;
-    String title;
-    int maxSeats;
-    ArrayList<Student> students;
+    private final int id;
+    private final String title;
+    private final int maxSeats;
+    private final ArrayList<Student> students;
 
     public Course(int id, String title, int maxSeats) {
         this.id =  id;
@@ -16,17 +16,26 @@ public class Course {
     }
 
     public void addStudent(Student student) throws Exception{
-        if(!isFull()){
+        if(!isFull() && !hasStudent(student.getId())){
             students.add(student);
         }else{
-            throw new Exception("Course is already full");
+            throw new Exception("Course is already full or student is already enrolled");
         }
-    };
+    }
     void removeStudent(Student student) {
-
-    };
+        if(student != null && hasStudent(student.getId())) {
+            students.remove(student);
+        }
+    }
     boolean isFull() {
         return students.size() == maxSeats;
+    }
+
+    public int getId() {
+        return id;
+    }
+    public String getTitle() {
+        return title;
     }
     boolean hasStudent(int studentId) {
         for(Student s : students){
@@ -36,11 +45,8 @@ public class Course {
         }
         return false;
     }
-    public int getId() {
-        return id;
-    }
     @Override
     public String toString() {
-        return super.toString();
+        return "id= " + id + ", title= " + title + ", maxSeats= " + maxSeats + ", students= " + students.size();
     }
 }

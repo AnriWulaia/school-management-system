@@ -6,8 +6,8 @@ public class UniversityService {
     private ArrayList<Student> students = new ArrayList<>();
     private ArrayList<Course> courses = new ArrayList<>();
 
-    public Student addStudent(int id, String name, String email) throws Exception {
-        if(id < 0) {
+    public void addStudent(int id, String name, String email) throws Exception {
+        if(id <= 0) {
             throw new Exception("Incorrect Student ID");
         }
         if(findStudentById(id) != null) {
@@ -19,11 +19,11 @@ public class UniversityService {
 
         Student s = new Student(id, name, email);
         students.add(s);
-        return s;
-    };
+        System.out.println("New student has been added successfully");
+    }
 
-    public Course addCourse(int id, String title, int maxSeats) throws Exception {
-        if(id < 0) {
+    public void addCourse(int id, String title, int maxSeats) throws Exception {
+        if(id <= 0) {
             throw new Exception("Incorrect Course ID");
         }
         if(findCourseById(id) != null) {
@@ -34,8 +34,8 @@ public class UniversityService {
         }
         Course c = new Course(id,title,maxSeats);
         courses.add(c);
-        return c;
-    };
+        System.out.println("New course has been added successfully");
+    }
     public Student findStudentById(int id) {
         for (Student s : students) {
             if (s.getId() == id)
@@ -56,25 +56,32 @@ public class UniversityService {
         Course c = findCourseById(courseId);
 
         if (studentId > 0 && courseId > 0 && s != null && c != null) {
-            s.enroll(c);
             c.addStudent(s);
+            s.enroll(c);
+            System.out.println("Course " + c.getId() + " is enrolled");
         } else {
             throw new IllegalArgumentException("Incorrect Student or Course ID");
         }
     }
 
     public void dropStudent(int studentId, int courseId){
-        findStudentById(studentId).drop(findCourseById(courseId));
-    };
+        Student s = findStudentById(studentId);
+        Course c = findCourseById(courseId);
+
+        s.drop(c);
+        c.removeStudent(s);
+        System.out.println("Student with ID " + studentId + " has been dropped from course " + courseId);
+    }
     public ArrayList<Student> getAllStudents(){
-        return null;
-    };
+        return students;
+    }
     public ArrayList<Course> getAllCourses(){
-        return null;
-    };
+        return courses;
+    }
     public ArrayList<Course> getStudentCourses(int studentId){
-        if(findStudentById(studentId) != null) {
-            return findStudentById(studentId).getEnrolledCourses();
+        Student st =  findStudentById(studentId);
+        if(st != null) {
+            return st.getEnrolledCourses();
         }
         return new ArrayList<>();
     }

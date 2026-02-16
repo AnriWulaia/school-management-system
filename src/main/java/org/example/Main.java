@@ -7,85 +7,73 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
         UniversityService universityService = new UniversityService();
-        while(true){
+
+        while (true) {
             printMenu();
 
-            int choice = readInt(sc);
+            int choice = readInt(sc, "");
 
-            if(choice < 1 || choice > 6){
+            if (choice < 1 || choice > 8) {
                 System.out.println("Invalid choice");
                 continue;
             }
 
-            try{
-                switch (choice){
+            try {
+                switch (choice) {
                     case 1:
-                        System.out.println("Enter Student ID: ");
-                        while (!sc.hasNextInt()) {
-                            System.out.print("Invalid input. Enter a number: ");
-                            sc.next();
-                        }
-                        int id = sc.nextInt();
-                        System.out.println("Enter Student Name: ");
-                        String name = sc.next();
-                        System.out.println("Enter Student Email: ");
-                        String email = sc.next();
+                        int id = readInt(sc, "Enter Student ID: ");
+                        String name = readNonEmptyLine(sc, "Enter Student Name: ");
+                        String email = readNonEmptyLine(sc, "Enter Student Email: ");
                         universityService.addStudent(id, name, email);
                         break;
+
                     case 2:
-                        System.out.println("Enter Course ID: ");
-                        while (!sc.hasNextInt()) {
-                            System.out.print("Invalid input. Enter a number: ");
-                            sc.next();
-                        }
-                        int courseID = sc.nextInt();
-                        System.out.println("Enter Course Title: ");
-                        String courseTitle = sc.next();
-                        System.out.println("Enter Course Maximum Seats: ");
-                        while (!sc.hasNextInt()) {
-                            System.out.print("Invalid input. Enter a number: ");
-                            sc.next();
-                        }
-                        int maxSeats = sc.nextInt();
+                        int courseID = readInt(sc, "Enter Course ID: ");
+                        String courseTitle = readNonEmptyLine(sc, "Enter Course Title: ");
+                        int maxSeats = readInt(sc, "Enter Course Maximum Seats: ");
                         universityService.addCourse(courseID, courseTitle, maxSeats);
                         break;
-                    case 3:
-                        System.out.println("Enter Student ID: ");
-                        while (!sc.hasNextInt()) {
-                            System.out.print("Invalid input. Enter a number: ");
-                            sc.next();
-                        }
-                        int studentId = sc.nextInt();
-                        System.out.println("Enter Course ID: ");
-                        while (!sc.hasNextInt()) {
-                            System.out.print("Invalid input. Enter a number: ");
-                            sc.next();
-                        }
-                        int courseId = sc.nextInt();
 
+                    case 3:
+                        int studentId = readInt(sc, "Enter Student ID: ");
+                        int courseId = readInt(sc, "Enter Course ID: ");
                         universityService.enrollStudent(studentId, courseId);
                         break;
+
                     case 4:
-                        while (!sc.hasNextInt()) {
-                            System.out.print("Invalid input. Enter a number: ");
-                            sc.next();
-                        }
+                        int stId = readInt(sc, "Enter Student ID: ");
+                        int cId = readInt(sc, "Enter Course ID: ");
+                        universityService.dropStudent(stId, cId);
+                        break;
+
                     case 5:
-                        for(Course c : universityService.getStudentCourses(1)){
-                            System.out.println(c.getId());
+                        for (Student s : universityService.getAllStudents()) {
+                            System.out.println(s.toString());
                         }
                         break;
+
+                    case 6:
+                        for (Course c : universityService.getAllCourses()) {
+                            System.out.println(c.toString());
+                        }
+                        break;
+
+                    case 7:
+                        int stuId = readInt(sc, "Enter Student ID: ");
+                        for (Course c : universityService.getStudentCourses(stuId)) {
+                            System.out.println(c.getTitle());
+                        }
+                        break;
+
+                    case 8:
+                        System.out.println("Exiting");
+                        return;
                 }
-            }catch(Exception e){
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
-
         }
-
-
-
     }
-
 
     static void printMenu() {
         System.out.println("\n--- MENU ---");
@@ -95,16 +83,33 @@ public class Main {
         System.out.println("4 Drop student");
         System.out.println("5 List students");
         System.out.println("6 List courses");
-        System.out.println("7 Exit");
+        System.out.println("7 List enrolled courses");
+        System.out.println("8 Exit");
         System.out.print("Choose: ");
     }
-    static int readInt(Scanner sc) {
-        while (!sc.hasNextInt()) {
-            System.out.println("Enter a number:");
-            sc.next();
+
+    static int readInt(Scanner sc, String prompt) {
+        while (true) {
+            if (prompt != null && !prompt.isBlank()) {
+                System.out.print(prompt);
+            }
+            String line = sc.nextLine().trim();
+            try {
+                return Integer.parseInt(line);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Enter a number");
+            }
         }
-        return sc.nextInt();
     }
 
+    static String readNonEmptyLine(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String line = sc.nextLine().trim();
+            if (!line.isEmpty()) {
+                return line;
+            }
+            System.out.println("Input cannot be empty");
+        }
+    }
 }
-

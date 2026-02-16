@@ -3,10 +3,10 @@ package org.example;
 import java.util.ArrayList;
 
 public class Student {
-    int id;
-    String name;
-    String email;
-    ArrayList<Course> enrolledCourses;
+    private final int id;
+    private final String name;
+    private final String email;
+    private final ArrayList<Course> enrolledCourses;
 
     public Student(int id, String name, String email) {
         this.id = id;
@@ -17,18 +17,17 @@ public class Student {
     public void enroll(Course course) {
         if (!isEnrolled(course.getId()) && canEnrollMore()) {
             enrolledCourses.add(course);
-            System.out.println("Course " + course.getId() + " is enrolled");
         }else{
             throw new IllegalArgumentException("Course can not be enrolled");
         }
-    };
+    }
     void drop(Course course) {
         if(course != null &&  isEnrolled(course.getId())){
             enrolledCourses.remove(course);
         }else{
             throw new IllegalArgumentException("Course can not be dropped");
         }
-    };
+    }
 
     boolean isEnrolled(int courseId) {
         for (Course course : enrolledCourses) {
@@ -42,7 +41,7 @@ public class Student {
         return id;
     }
     boolean canEnrollMore() {
-        return enrolledCourses != null && enrolledCourses.size() < 10;
+        return enrolledCourses.size() < 10;
     }
     public ArrayList<Course> getEnrolledCourses() {
         return enrolledCourses;
@@ -50,6 +49,6 @@ public class Student {
 
     @Override
     public String toString() {
-        return super.toString();
+        return "id=" + id + ", name='" + name + "', email='" + email + "', courses=" + enrolledCourses.size();
     }
 }
