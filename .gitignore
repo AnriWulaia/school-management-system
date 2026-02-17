@@ -24,3 +24,4 @@ dependency-reduced-pom.xml
 # OS junk
 .DS_Store
 Thumbs.db
+.env

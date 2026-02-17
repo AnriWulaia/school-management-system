@@ -1,5 +1,9 @@
 package org.example;
 
+import org.example.model.Course;
+import org.example.model.Student;
+import org.example.service.UniversityService;
+
 import java.util.Scanner;
 
 public class Main {
@@ -24,44 +28,78 @@ public class Main {
                         int id = readInt(sc, "Enter Student ID: ");
                         String name = readNonEmptyLine(sc, "Enter Student Name: ");
                         String email = readNonEmptyLine(sc, "Enter Student Email: ");
-                        universityService.addStudent(id, name, email);
+                        try {
+                            universityService.addStudent(id, name, email);
+                            System.out.println("Student added successfully");
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
+                        }
                         break;
 
                     case 2:
                         int courseID = readInt(sc, "Enter Course ID: ");
                         String courseTitle = readNonEmptyLine(sc, "Enter Course Title: ");
                         int maxSeats = readInt(sc, "Enter Course Maximum Seats: ");
-                        universityService.addCourse(courseID, courseTitle, maxSeats);
+                        try {
+                            universityService.addCourse(courseID, courseTitle, maxSeats);
+                            System.out.println("Course added successfully");
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
+                        }
                         break;
 
                     case 3:
                         int studentId = readInt(sc, "Enter Student ID: ");
                         int courseId = readInt(sc, "Enter Course ID: ");
-                        universityService.enrollStudent(studentId, courseId);
+                        try {
+                            universityService.enrollStudent(studentId, courseId);
+                            System.out.println("Enrollment successful");
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
+                        }
                         break;
 
                     case 4:
                         int stId = readInt(sc, "Enter Student ID: ");
                         int cId = readInt(sc, "Enter Course ID: ");
-                        universityService.dropStudent(stId, cId);
+                        try {
+                            universityService.dropStudent(stId, cId);
+                            System.out.println("Dropped Successfully");
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
+                        }
                         break;
 
                     case 5:
-                        for (Student s : universityService.getAllStudents()) {
-                            System.out.println(s.toString());
+                        try {
+                            for (Student s : universityService.getAllStudents()) {
+                                System.out.println(s);
+                            }
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
                         }
+
                         break;
 
                     case 6:
-                        for (Course c : universityService.getAllCourses()) {
-                            System.out.println(c.toString());
+                       try {
+                            for (Course c : universityService.getAllCourses()) {
+                                System.out.println(c);
+                            }
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
                         }
+
                         break;
 
                     case 7:
                         int stuId = readInt(sc, "Enter Student ID: ");
-                        for (Course c : universityService.getStudentCourses(stuId)) {
-                            System.out.println(c.getTitle());
+                        try {
+                            for (Course c : universityService.getStudentCourses(stuId)) {
+                                System.out.println(c.getTitle());
+                            }
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
                         }
                         break;
 
